@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Budget.IO — Login</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Animated Background -->
+  <div class="bg-animation"></div>
+
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h3 id="sidebar-name">User</h3>
+      <p id="sidebar-profession">Profession</p>
+    </div>
+    <div class="sidebar-divider"></div>
+    <nav class="sidebar-nav">
+      <button class="nav-link active" data-page="page-home">🏠 Home</button>
+      <button class="nav-link" data-page="page-dashboard">📊 Dashboard</button>
+      <button class="nav-link" data-page="page-add">➕ Add Transaction</button>
+      <button class="nav-link" data-page="page-spending">🥧 Spending by Category</button>
+      <button class="nav-link" data-page="page-breakdown">📋 Category Breakdown</button>
+      <button class="nav-link" id="logout-btn">🚪 Logout</button>
+    </nav>
+  </div>
+
+  <!-- Menu Button -->
+  <button id="menu-btn">⋮</button>
+
+  <!-- PAGE 1: LOGIN -->
+  <div class="page active" id="page-login">
+    <div class="login-container">
+      <div class="glass-card">
+        <h1 class="login-title">Budget.IO</h1>
+        <p class="login-subtitle">Your Personal Budget Planner</p>
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-username">Username</label>
+            <input type="text" id="login-username" placeholder="Enter username" required>
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" placeholder="Enter password" required>
+          </div>
+          <p id="login-error" class="error-msg"></p>
+          <button type="submit" class="btn-primary">LOGIN</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 2: ONBOARDING -->
+  <div class="page" id="page-onboarding">
+    <div class="container">
+      <div class="glass-card form-card">
+        <h2 class="page-title">Tell us about yourself</h2>
+        <form id="onboarding-form">
+          <div class="form-group" style="animation-delay: 0s;">
+            <label for="ob-name">Full Name</label>
+            <input type="text" id="ob-name" placeholder="Enter your full name" required>
+          </div>
+          <div class="form-group" style="animation-delay: 0.1s;">
+            <label for="ob-age">Age</label>
+            <input type="number" id="ob-age" placeholder="Enter your age" required>
+          </div>
+          <div class="form-group" style="animation-delay: 0.2s;">
+            <label for="ob-phone">Phone Number</label>
+            <input type="tel" id="ob-phone" placeholder="Enter phone number" required>
+          </div>
+          <div class="form-group" style="animation-delay: 0.3s;">
+            <label for="ob-address">Address</label>
+            <textarea id="ob-address" placeholder="Enter your address" rows="3" required></textarea>
+          </div>
+          <div class="form-group" style="animation-delay: 0.4s;">
+            <label for="ob-profession">Profession</label>
+            <input type="text" id="ob-profession" placeholder="Enter your profession" required>
+          </div>
+          <button type="submit" class="btn-primary">GET STARTED →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: HOME -->
+  <div class="page" id="page-home">
+    <div class="container">
+      <h1 class="greeting" id="home-greeting">Welcome back! 👋</h1>
+      <div class="profession-badge" id="home-profession">Profession</div>
+      
+      <div class="profile-card glass-card">
+        <div class="profile-info">
+          <div class="profile-row">
+            <span class="profile-label">Name:</span>
+            <span class="profile-value" id="profile-name">-</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">Age:</span>
+            <span class="profile-value" id="profile-age">-</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">Phone:</span>
+            <span class="profile-value" id="profile-phone">-</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">Address:</span>
+            <span class="profile-value" id="profile-address">-</span>
+          </div>
+          <div class="profile-row">
+            <span class="profile-label">Profession:</span>
+            <span class="profile-value" id="profile-profession">-</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card income-card">
+          <h3>Total Income</h3>
+          <p class="stat-value" id="home-income">₹0</p>
+        </div>
+        <div class="stat-card expense-card">
+          <h3>Total Expenses</h3>
+          <p class="stat-value" id="home-expense">₹0</p>
+        </div>
+        <div class="stat-card balance-card">
+          <h3>Net Balance</h3>
+          <p class="stat-value" id="home-balance">₹0</p>
+        </div>
+      </div>
+
+      <div class="spending-progress-section glass-card">
+        <h3>Spending Progress</h3>
+        <div class="progress-bar-container">
+          <div class="progress-bar" id="home-progress-bar"></div>
+        </div>
+        <p class="progress-text" id="home-progress-text">0% of income spent</p>
+      </div>
+
+      <div class="financial-tip glass-card">
+        <p id="tip-text">💡 Financial tip loading...</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 4: DASHBOARD -->
+  <div class="page" id="page-dashboard">
+    <div class="container">
+      <h2 class="page-title">Dashboard</h2>
+      
+      <div class="stats-grid">
+        <div class="stat-card income-card">
+          <h3>Total Income</h3>
+          <p class="stat-value" id="dash-income">₹0</p>
+        </div>
+        <div class="stat-card expense-card">
+          <h3>Total Expenses</h3>
+          <p class="stat-value" id="dash-expense">₹0</p>
+        </div>
+        <div class="stat-card balance-card">
+          <h3>Net Balance</h3>
+          <p class="stat-value" id="dash-balance">₹0</p>
+        </div>
+      </div>
+
+      <div class="charts-grid">
+        <div class="chart-card glass-card">
+          <h3>Expenses by Category</h3>
+          <canvas id="dash-pie-chart"></canvas>
+        </div>
+        <div class="chart-card glass-card">
+          <h3>Income vs Expense</h3>
+          <canvas id="dash-bar-chart"></canvas>
+        </div>
+      </div>
+
+      <div class="category-breakdown-grid" id="dash-category-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 5: ADD TRANSACTION -->
+  <div class="page" id="page-add">
+    <div class="container">
+      <h2 class="page-title">Add Transaction</h2>
+      
+      <div class="transaction-toggle">
+        <button class="toggle-btn active" id="toggle-income" data-type="income">Income</button>
+        <button class="toggle-btn" id="toggle-expense" data-type="expense">Expense</button>
+      </div>
+
+      <form id="transaction-form" class="glass-card form-card">
+        <div class="form-group">
+          <label for="tx-desc">Description</label>
+          <input type="text" id="tx-desc" placeholder="Enter description" required>
+        </div>
+        <div class="form-group">
+          <label for="tx-amount">Amount (₹)</label>
+          <input type="number" id="tx-amount" placeholder="Enter amount" min="1" required>
+        </div>
+        <div class="form-group">
+          <label for="tx-category">Category</label>
+          <select id="tx-category" required>
+            <!-- Populated by JS based on type -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="tx-date">Date</label>
+          <input type="date" id="tx-date" required>
+        </div>
+        <button type="submit" class="btn-primary">ADD TRANSACTION</button>
+      </form>
+
+      <div class="recent-transactions glass-card">
+        <h3>Recent Transactions</h3>
+        <div id="recent-tx-list">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 6: SPENDING BY CATEGORY -->
+  <div class="page" id="page-spending">
+    <div class="container">
+      <h2 class="page-title">Spending by Category</h2>
+      
+      <div class="chart-card glass-card large-chart">
+        <canvas id="spending-pie-chart"></canvas>
+      </div>
+
+      <div class="spending-legend glass-card" id="spending-legend">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 7: CATEGORY BREAKDOWN -->
+  <div class="page" id="page-breakdown">
+    <div class="container">
+      <h2 class="page-title">Category Breakdown</h2>
+      
+      <div class="chart-card glass-card">
+        <canvas id="breakdown-bar-chart"></canvas>
+      </div>
+
+      <div class="category-cards-grid" id="breakdown-cards">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
